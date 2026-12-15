@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TEFA Store SMK - TKR, TITL & Kaos Sablon Custom</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      body {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+      .tab-active {
+        background-color: #2563eb;
+        color: white;
+        box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.35);
+      }
+      @keyframes slideInRight {
+        from {
+          transform: translateX(100%);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+      .cart-slide {
+        animation: slideInRight 0.25s ease-out forwards;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-800 antialiased">
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <!-- Logo -->
+          <div class="flex items-center gap-2.5">
+            <div class="bg-blue-600 text-white p-2 rounded-xl shadow-sm">
+              <i data-lucide="wrench" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="font-extrabold text-lg tracking-tight text-slate-900 block leading-none">TEFA SMK</span>
+              <span class="text-[11px] font-medium text-slate-500">Unit Produksi & Toko Karya</span>
+            </div>
+          </div>
+
+          <!-- Menu Desktop -->
+          <div class="hidden md:flex items-center space-x-8 text-sm font-semibold text-slate-600">
+            <a href="#beranda" class="hover:text-blue-600 transition">Beranda</a>
+            <a href="#katalog" class="hover:text-blue-600 transition">Katalog Produk</a>
+            <a href="#kalkulator-kaos" class="hover:text-blue-600 transition">Custom Kaos</a>
+            <a href="#kontak" class="hover:text-blue-600 transition">Request Custom</a>
+          </div>
+
+          <!-- Tombol Keranjang & Kontak -->
+          <div class="flex items-center gap-3">
+            <button onclick="toggleCart(true)" class="relative bg-slate-100 hover:bg-blue-50 text-slate-800 hover:text-blue-600 p-2.5 rounded-xl transition border border-slate-200">
+              <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+              <span id="cart-badge" class="absolute -top-2 -right-2 bg-red-600 text-white text-[11px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow"> 0 </span>
+            </button>
+            <a href="#kontak" class="hidden sm:inline-flex bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-sm"> Hubungi Bengkel </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="beranda" class="relative overflow-hidden bg-slate-900 text-white py-20 lg:py-24">
+      <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:20px_20px]"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-400/30 mb-6">
+          <i data-lucide="award" class="w-4 h-4"></i> Teaching Factory & Kewirausahaan Siswa SMK
+        </span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+          Karya Nyata Siswa SMK:<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300"> Besi, Mesin Tepat Guna & Sablon </span>
+        </h1>
+        <p class="max-w-2xl mx-auto text-slate-300 text-base md:text-lg mb-10 leading-relaxed">
+          Belanja langsung hasil karya kejuruan siswa Teknik Kendaraan Ringan (TKR), Teknik Instalasi Tenaga Listrik (TITL), dan Unit Kreatif Sablon Custom.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="#katalog" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-7 py-3.5 rounded-xl transition flex items-center gap-2 shadow-lg shadow-blue-600/30">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i> Mulai Belanja
+          </a>
+          <a href="#kalkulator-kaos" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold px-7 py-3.5 rounded-xl transition flex items-center gap-2">
+            <i data-lucide="calculator" class="w-5 h-5"></i> Hitung Sablon Custom
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 UNIT PRODUKSI -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-20">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100">
+          <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center mb-4">
+            <i data-lucide="flame" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 mb-1">Bengkel Las & Fabrikasi TKR</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Hiasan dinding industrial, rak bunga susun minimalis, dan rak besi serbaguna berkualitas.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100">
+          <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mb-4">
+            <i data-lucide="zap" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 mb-1">Rekayasa Mesin TITL</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Rancang bangun mesin pemotong rumput elektrik/bensin dan mesin pencacah kompos/pakan ternak.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100">
+          <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center mb-4">
+            <i data-lucide="shirt" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 mb-1">Kaos Sablon Custom</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Kaos kelas, seragam panitia, dan komunitas dengan bahan Cotton Combed & sablon DTF/Plastisol.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KATALOG PRODUK -->
+    <section id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-extrabold text-slate-900 mb-3">Katalog Produk Unggulan</h2>
+        <p class="text-slate-600 max-w-xl mx-auto">Pilih produk dan masukkan ke keranjang untuk menghitung total belanja Anda.</p>
+
+        <!-- Filter Kategori -->
+        <div class="flex flex-wrap justify-center gap-2.5 mt-8" id="filter-buttons">
+          <button onclick="filterProducts('all', this)" class="tab-active px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-slate-600 border border-slate-200">Semua Produk</button>
+          <button onclick="filterProducts('tkr', this)" class="px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">TKR (Hiasan & Rak Besi)</button>
+          <button onclick="filterProducts('titl', this)" class="px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">TITL (Mesin Rumput & Pencacah)</button>
+          <button onclick="filterProducts('sablon', this)" class="px-5 py-2.5 rounded-xl text-sm font-semibold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">Kaos Sablon Custom</button>
+        </div>
+      </div>
+
+      <!-- Grid Produk -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Diisi otomatis oleh JS -->
+      </div>
+    </section>
+
+    <!-- KALKULATOR KAOS SABLON CUSTOM -->
+    <section id="kalkulator-kaos" class="bg-slate-900 text-white py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <span class="text-blue-400 font-semibold text-sm uppercase tracking-wider">Custom Order</span>
+            <h2 class="text-3xl font-extrabold mt-2 mb-4">Kalkulator Kaos Sablon Custom</h2>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6">Atur bahan kaos, ukuran area sablon, dan jumlah pesanan. Anda bisa langsung memasukkan paket kaos custom ini ke dalam keranjang belanja!</p>
+            <ul class="space-y-3 text-sm text-slate-300">
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+                Bahan 100% Cotton Combed 30s & 24s Reaktif
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+                Diskon otomatis 10% (min. 12 pcs) & 15% (min. 24 pcs)
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+                Gratis konsultasi & mockup desain sebelum cetak
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-white text-slate-800 p-7 rounded-2xl shadow-xl">
+            <h3 class="font-bold text-lg mb-5 border-b pb-3">Simulasi & Tambah ke Keranjang</h3>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Bahan Kaos</label>
+                <select id="calc-bahan" onchange="hitungKaos()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-blue-600">
+                  <option value="55000">Cotton Combed 30s (Rp 55.000)</option>
+                  <option value="65000">Cotton Combed 24s Tebal (Rp 65.000)</option>
+                  <option value="75000">Lengan Panjang Combed 30s (Rp 75.000)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Ukuran & Jenis Sablon</label>
+                <select id="calc-sablon" onchange="hitungKaos()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-blue-600">
+                  <option value="15000">Sablon Logo Dada A6 (+Rp 15.000)</option>
+                  <option value="25000" selected>Sablon Standar A4 (+Rp 25.000)</option>
+                  <option value="35000">Sablon Besar A3 / 2 Sisi (+Rp 35.000)</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Warna Kaos</label>
+                  <input type="text" id="calc-warna" value="Hitam" placeholder="Misal: Hitam / Navy" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-blue-600" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Jumlah (Pcs)</label>
+                  <input type="number" id="calc-qty" value="12" min="1" oninput="hitungKaos()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-blue-600" />
+                </div>
+              </div>
+              <p id="calc-diskon-info" class="text-xs text-emerald-600 font-semibold">Diskon grosir 10% aktif (min. 12 pcs)</p>
+
+              <div class="bg-slate-100 p-4 rounded-xl">
+                <div class="flex justify-between text-sm text-slate-600 mb-1">
+                  <span>Harga Satuan:</span>
+                  <span id="calc-satuan" class="font-bold text-slate-900">Rp 72.000</span>
+                </div>
+                <div class="flex justify-between items-center pt-2 border-t border-slate-200">
+                  <span class="font-bold text-slate-800">Subtotal Custom:</span>
+                  <span id="calc-total" class="text-xl font-extrabold text-blue-600">Rp 864.000</span>
+                </div>
+              </div>
+
+              <button onclick="tambahCustomKaosKeKeranjang()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-md">
+                <i data-lucide="shopping-cart" class="w-5 h-5"></i> Masukkan Custom Kaos ke Keranjang
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORM REQUEST CUSTOM UKURAN -->
+    <section id="kontak" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="bg-white rounded-3xl shadow-lg border border-slate-200 p-8 md:p-10">
+        <div class="text-center mb-8">
+          <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900">Konsultasi & Request Ukuran Khusus</h2>
+          <p class="text-slate-600 text-sm mt-2">Butuh rak besi ukuran tertentu atau modifikasi kapasitas mesin pencacah? Konsultasikan langsung dengan pembimbing bengkel.</p>
+        </div>
+
+        <form onsubmit="kirimKonsultasiWA(event)" class="space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Pemesan / Instansi</label>
+              <input type="text" id="form-nama" required placeholder="Contoh: Budi Santoso" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-600" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1.5">Unit Produksi</label>
+              <select id="form-unit" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-600">
+                <option value="TKR - Hiasan & Rak Besi">TKR - Hiasan & Rak Besi</option>
+                <option value="TITL - Mesin Pemotong Rumput & Pencacah">TITL - Mesin Pemotong Rumput & Pencacah</option>
+                <option value="Sablon - Kaos Custom">Sablon - Kaos Custom</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Detail Kebutuhan / Spesifikasi</label>
+            <textarea
+              id="form-detail"
+              rows="3"
+              required
+              placeholder="Jelaskan ukuran, bahan, atau spesifikasi khusus yang Anda inginkan..."
+              class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-blue-600"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-slate-900 hover:bg-blue-600 text-white font-bold py-3.5 rounded-xl transition flex items-center justify-center gap-2">
+            <i data-lucide="send" class="w-5 h-5"></i> Kirim Konsultasi ke WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800 text-center text-sm">
+      <div class="max-w-7xl mx-auto px-4">
+        <p class="font-semibold text-white mb-1">Unit Produksi & Teaching Factory SMK</p>
+        <p>Teknik Kendaraan Ringan (TKR) • Teknik Instalasi Tenaga Listrik (TITL) • Unit Kreatif Sablon</p>
+        <p class="text-xs mt-4 text-slate-500">&copy; 2026 TEFA SMK. Hak Cipta Dilindungi.</p>
+      </div>
+    </footer>
+
+    <!-- MODAL DETAIL PRODUK -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+        <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 bg-slate-100 p-1.5 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <span id="modal-badge" class="inline-block text-xs font-bold px-2.5 py-1 rounded-md mb-2"></span>
+        <h3 id="modal-title" class="text-xl font-extrabold text-slate-900 mb-1"></h3>
+        <p id="modal-price" class="text-lg font-bold text-blue-600 mb-4"></p>
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-5">
+          <h4 class="text-xs font-bold uppercase text-slate-500 mb-2">Spesifikasi Teknis:</h4>
+          <p id="modal-spec" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+        <div class="flex gap-3">
+          <button id="modal-add-cart-btn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2">
+            <i data-lucide="shopping-cart" class="w-5 h-5"></i> + Masuk Keranjang
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DRAWER / PANEL KERANJANG BELANJA -->
+    <div id="cart-overlay" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex justify-end">
+      <div class="bg-white w-full max-w-md h-full flex flex-col justify-between shadow-2xl cart-slide">
+        <!-- Header Keranjang -->
+        <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="shopping-cart" class="w-5 h-5 text-blue-600"></i>
+            <h3 class="font-extrabold text-lg text-slate-900">Keranjang Belanja</h3>
+          </div>
+          <button onclick="toggleCart(false)" class="p-1.5 text-slate-400 hover:text-slate-700 bg-white rounded-lg border border-slate-200">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Daftar Item Keranjang -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+          <!-- Diisi otomatis oleh JS -->
+        </div>
+
+        <!-- Footer & Checkout Keranjang -->
+        <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Nama Pemesan / Penerima</label>
+            <input type="text" id="checkout-nama" placeholder="Masukkan nama Anda..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-blue-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Catatan / Alamat Pengiriman</label>
+            <input type="text" id="checkout-catatan" placeholder="Contoh: Ambil di bengkel / Kirim ke alamat..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-blue-600" />
+          </div>
+          <div class="flex justify-between items-center pt-2 border-t border-slate-200">
+            <span class="text-sm font-semibold text-slate-600">Total Pembayaran:</span>
+            <span id="cart-total-price" class="text-xl font-extrabold text-blue-600">Rp 0</span>
+          </div>
+          <button onclick="checkoutWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20">
+            <i data-lucide="message-circle" class="w-5 h-5"></i> Checkout via WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-medium border border-slate-700">
+      <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i>
+      <span id="toast-message">Produk masuk ke keranjang!</span>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+      // Ganti nomor WhatsApp Admin Bengkel di sini (format 628...)
+      const ADMIN_WA = '6281234567890';
+
+      // Data Produk Katalog (dengan harga numerik untuk kalkulasi keranjang)
+      const products = [
+        {
+          id: 'tkr-1',
+          category: 'tkr',
+          badge: 'TKR • Bengkel Las',
+          badgeColor: 'bg-amber-100 text-amber-700',
+          title: 'Rak Bunga & Tanaman Besi 4 Susun',
+          price: 225000,
+          shortDesc: 'Rangka besi hollow galvanis anti karat, kuat menahan beban pot berat.',
+          spec: 'Material: Besi Hollow 2x2 cm tebal 1.2mm | Dimensi: 80 x 25 x 100 cm | Finishing: Cat Duco Hitam Doff / Putih Anti Karat | Sambungan las listrik penuh yang rapi.',
+          icon: 'layers',
+        },
+        {
+          id: 'tkr-2',
+          category: 'tkr',
+          badge: 'TKR • Dekorasi',
+          badgeColor: 'bg-amber-100 text-amber-700',
+          title: 'Hiasan Dinding & Rak Gantung Industrial',
+          price: 145000,
+          shortDesc: 'Kombinasi rangka besi beton dan ambalan kayu pinus pernis estetik.',
+          spec: 'Material: Besi Beton 8mm & Kayu Jati Belanda | Dimensi: Diameter 50 cm / Persegi 60x40 cm | Sudah termasuk paku beton & fisher untuk pemasangan.',
+          icon: 'frame',
+        },
+        {
+          id: 'tkr-3',
+          category: 'tkr',
+          badge: 'TKR • Rak Serbaguna',
+          badgeColor: 'bg-amber-100 text-amber-700',
+          title: 'Rak Besi Gudang & Buku 5 Susun',
+          price: 380000,
+          shortDesc: 'Kapasitas beban hingga 40 kg per ambalan, kokoh dan presisi.',
+          spec: 'Material: Besi Siku Lubang / Hollow 3x3 | Dimensi: 100 x 40 x 180 cm | Kaki karet pelindung lantai.',
+          icon: 'grid',
+        },
+        {
+          id: 'titl-1',
+          category: 'titl',
+          badge: 'TITL • Mesin Kebun',
+          badgeColor: 'bg-emerald-100 text-emerald-700',
+          title: 'Mesin Pemotong Rumput Dorong Elektrik',
+          price: 1350000,
+          shortDesc: 'Hemat energi, tidak bising, dilengkapi saklar pengaman MCB.',
+          spec: 'Penggerak: Motor Listrik 1/2 HP (370 Watt) 2800 RPM | Pisau: Baja Per tempa tajam | Rangka: Besi siku 4x4 dengan roda karet | Pengaman: Box Panel MCB & Kabel NYYHY 15 meter.',
+          icon: 'scissors',
+        },
+        {
+          id: 'titl-2',
+          category: 'titl',
+          badge: 'TITL • Mesin Pertanian',
+          badgeColor: 'bg-emerald-100 text-emerald-700',
+          title: 'Mesin Pencacah Rumput & Kompos',
+          price: 2450000,
+          shortDesc: 'Mencacah rumput gajah, ranting kecil, dan sampah organik dengan cepat.',
+          spec: 'Penggerak: Dinamo Listrik 1 HP / Mesin Bensin 6.5 HP | Mata Pisau: 4 Bilah Baja HSS (bisa dilepas & diasah) | Kapasitas: ± 150-200 kg/jam | Rangka kokoh anti getar.',
+          icon: 'cog',
+        },
+        {
+          id: 'sablon-1',
+          category: 'sablon',
+          badge: 'Sablon • Paket Satuan',
+          badgeColor: 'bg-purple-100 text-purple-700',
+          title: 'Kaos Sablon DTF Satuan (Combed 30s)',
+          price: 75000,
+          shortDesc: 'Bahan Cotton Combed 30s adem dengan sablon DTF Full Color ukuran A4.',
+          spec: 'Bahan: 100% Cotton Combed 30s Reaktif | Sablon: DTF Full Color High Resolution | Ukuran tersedia: S, M, L, XL, XXL.',
+          icon: 'shirt',
+        },
+      ];
+
+      // State Keranjang Belanja (Disimpan di localStorage agar tidak hilang saat refresh)
+      let cart = JSON.parse(localStorage.getItem('tefa_smk_cart')) || [];
+
+      function formatRupiah(angka) {
+        return 'Rp ' + angka.toLocaleString('id-ID');
+      }
+
+      // Render Katalog Produk
+      function renderProducts(filter = 'all') {
+        const grid = document.getElementById('product-grid');
+        grid.innerHTML = '';
+
+        const filtered = filter === 'all' ? products : products.filter((p) => p.category === filter);
+
+        filtered.forEach((item) => {
+          const card = `
+                    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col justify-between group">
+                        <div>
+                            <div class="h-44 bg-slate-100 flex items-center justify-center relative overflow-hidden cursor-pointer" onclick="openModal('${item.id}')">
+                                <i data-lucide="${item.icon}" class="w-16 h-16 text-slate-300 group-hover:scale-110 group-hover:text-blue-500 transition duration-300"></i>
+                                <span class="absolute top-3 left-3 text-xs font-bold px-3 py-1 rounded-lg ${item.badgeColor}">
+                                    ${item.badge}
+                                </span>
+                                <span class="absolute bottom-3 right-3 bg-white/90 text-slate-700 text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-sm">
+                                    Klik untuk Spesifikasi
+                                </span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-bold text-lg text-slate-900 mb-2 cursor-pointer hover:text-blue-600" onclick="openModal('${item.id}')">${item.title}</h3>
+                                <p class="text-sm text-slate-600 line-clamp-2">${item.shortDesc}</p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] text-slate-400 block">Harga</span>
+                                <span class="font-extrabold text-blue-600 text-base">${formatRupiah(item.price)}</span>
+                            </div>
+                            <button onclick="addToCart('${item.id}', '${item.title}', ${item.price}, '${item.badge}')" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                                <i data-lucide="shopping-cart" class="w-4 h-4"></i> + Keranjang
+                            </button>
+                        </div>
+                    </div>
+                `;
+          grid.innerHTML += card;
+        });
+
+        lucide.createIcons();
+      }
+
+      // Filter Kategori
+      function filterProducts(category, btnElement) {
+        document.querySelectorAll('#filter-buttons button').forEach((btn) => {
+          btn.classList.remove('tab-active');
+          btn.classList.add('bg-white', 'text-slate-600');
+        });
+        btnElement.classList.add('tab-active');
+        btnElement.classList.remove('bg-white', 'text-slate-600');
+        renderProducts(category);
+      }
+
+      // Modal Detail Produk
+      function openModal(id) {
+        const item = products.find((p) => p.id === id);
+        if (!item) return;
+
+        const badge = document.getElementById('modal-badge');
+        badge.className = `inline-block text-xs font-bold px-2.5 py-1 rounded-md mb-2 ${item.badgeColor}`;
+        badge.textContent = item.badge;
+
+        document.getElementById('modal-title').textContent = item.title;
+        document.getElementById('modal-price').textContent = formatRupiah(item.price);
+        document.getElementById('modal-spec').textContent = item.spec;
+
+        const addBtn = document.getElementById('modal-add-cart-btn');
+        addBtn.onclick = () => {
+          addToCart(item.id, item.title, item.price, item.badge);
+          closeModal();
+        };
+
+        document.getElementById('product-modal').classList.remove('hidden');
+      }
+
+      function closeModal() {
+        document.getElementById('product-modal').classList.add('hidden');
+      }
+
+      // Fungsi Keranjang Belanja
+      function saveCart() {
+        localStorage.setItem('tefa_smk_cart', JSON.stringify(cart));
+        updateCartUI();
+      }
+
+      function addToCart(id, title, price, categoryBadge, qty = 1) {
+        const existingIndex = cart.findIndex((item) => item.id === id);
+        if (existingIndex > -1) {
+          cart[existingIndex].qty += qty;
+        } else {
+          cart.push({ id, title, price, categoryBadge, qty });
+        }
+        saveCart();
+        showToast(`"${title}" masuk ke keranjang!`);
+      }
+
+      function updateItemQty(index, change) {
+        cart[index].qty += change;
+        if (cart[index].qty <= 0) {
+          cart.splice(index, 1);
+        }
+        saveCart();
+      }
+
+      function removeCartItem(index) {
+        cart.splice(index, 1);
+        saveCart();
+      }
+
+      function updateCartUI() {
+        const badge = document.getElementById('cart-badge');
+        const container = document.getElementById('cart-items-container');
+        const totalEl = document.getElementById('cart-total-price');
+
+        const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+        const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+        badge.textContent = totalItems;
+        totalEl.textContent = formatRupiah(totalPrice);
+
+        if (cart.length === 0) {
+          container.innerHTML = `
+                    <div class="text-center py-16 text-slate-400">
+                        <i data-lucide="shopping-bag" class="w-14 h-14 mx-auto mb-3 opacity-30"></i>
+                        <p class="font-semibold text-slate-600">Keranjang belanja masih kosong</p>
+                        <p class="text-xs mt-1">Silakan pilih produk TKR, TITL, atau Sablon terlebih dahulu.</p>
+                    </div>
+                `;
+        } else {
+          container.innerHTML = cart
+            .map(
+              (item, index) => `
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex justify-between items-start gap-3">
+                        <div class="flex-1">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600 block mb-0.5">${item.categoryBadge}</span>
+                            <h4 class="font-bold text-sm text-slate-900 leading-snug">${item.title}</h4>
+                            <p class="text-xs font-semibold text-slate-500 mt-1">${formatRupiah(item.price)} / unit</p>
+                            
+                            <div class="flex items-center gap-2 mt-2.5">
+                                <button onclick="updateItemQty(${index}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 flex items-center justify-center font-bold text-slate-700 hover:bg-slate-100">-</button>
+                                <span class="text-sm font-bold w-6 text-center">${item.qty}</span>
+                                <button onclick="updateItemQty(${index}, 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 flex items-center justify-center font-bold text-slate-700 hover:bg-slate-100">+</button>
+                            </div>
+                        </div>
+                        <div class="text-right flex flex-col justify-between items-end h-full">
+                            <button onclick="removeCartItem(${index})" class="text-slate-400 hover:text-red-600 p-1" title="Hapus">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                            <span class="font-extrabold text-sm text-slate-900 mt-6">${formatRupiah(item.price * item.qty)}</span>
+                        </div>
+                    </div>
+                `,
+            )
+            .join('');
+        }
+        lucide.createIcons();
+      }
+
+      function toggleCart(open) {
+        const overlay = document.getElementById('cart-overlay');
+        if (open) {
+          overlay.classList.remove('hidden');
+        } else {
+          overlay.classList.add('hidden');
+        }
+      }
+
+      // Checkout Seluruh Isi Keranjang ke WhatsApp
+      function checkoutWhatsApp() {
+        if (cart.length === 0) {
+          alert('Keranjang belanja Anda masih kosong!');
+          return;
+        }
+
+        const nama = document.getElementById('checkout-nama').value.trim();
+        const catatan = document.getElementById('checkout-catatan').value.trim();
+
+        if (!nama) {
+          alert('Mohon isi Nama Pemesan terlebih dahulu.');
+          document.getElementById('checkout-nama').focus();
+          return;
+        }
+
+        let pesan = `Halo Admin TEFA SMK, saya ingin melakukan pemesanan produk berikut:\n\n`;
+        pesan += `*Nama Pemesan:* ${nama}\n`;
+        if (catatan) pesan += `*Catatan/Alamat:* ${catatan}\n`;
+        pesan += `\n*Daftar Pesanan:*\n`;
+
+        let grandTotal = 0;
+        cart.forEach((item, idx) => {
+          const subtotal = item.price * item.qty;
+          grandTotal += subtotal;
+          pesan += `${idx + 1}. ${item.title} (${item.qty}x) = ${formatRupiah(subtotal)}\n`;
+        });
+
+        pesan += `\n*TOTAL PEMBAYARAN: ${formatRupiah(grandTotal)}*\n\nMohon konfirmasi ketersediaan dan instruksi pembayarannya. Terima kasih.`;
+
+        window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(pesan)}`, '_blank');
+      }
+
+      // Kalkulator Kaos Sablon Custom
+      let currentKaosSatuan = 72000;
+
+      function hitungKaos() {
+        const hargaBahan = parseInt(document.getElementById('calc-bahan').value);
+        const hargaSablon = parseInt(document.getElementById('calc-sablon').value);
+        const qty = Math.max(1, parseInt(document.getElementById('calc-qty').value) || 1);
+
+        let diskon = 0;
+        let infoDiskon = 'Harga normal (pesan min. 12 pcs untuk diskon 10%)';
+
+        if (qty >= 24) {
+          diskon = 0.15;
+          infoDiskon = 'Diskon grosir 15% aktif (min. 24 pcs)!';
+        } else if (qty >= 12) {
+          diskon = 0.1;
+          infoDiskon = 'Diskon grosir 10% aktif (min. 12 pcs)!';
+        }
+
+        const hargaDasar = hargaBahan + hargaSablon;
+        currentKaosSatuan = Math.round(hargaDasar * (1 - diskon));
+        const totalFinal = currentKaosSatuan * qty;
+
+        document.getElementById('calc-diskon-info').textContent = infoDiskon;
+        document.getElementById('calc-satuan').textContent = formatRupiah(currentKaosSatuan);
+        document.getElementById('calc-total').textContent = formatRupiah(totalFinal);
+      }
+
+      function tambahCustomKaosKeKeranjang() {
+        const bahanSelect = document.getElementById('calc-bahan');
+        const sablonSelect = document.getElementById('calc-sablon');
+        const warna = document.getElementById('calc-warna').value.trim() || 'Bebas';
+        const qty = Math.max(1, parseInt(document.getElementById('calc-qty').value) || 1);
+
+        const namaBahan = bahanSelect.options[bahanSelect.selectedIndex].text.split(' (')[0];
+        const namaSablon = sablonSelect.options[sablonSelect.selectedIndex].text.split(' (+')[0];
+
+        const customId = `custom-kaos-${Date.now()}`;
+        const customTitle = `Kaos Custom (${namaBahan}, ${namaSablon}, Warna: ${warna})`;
+
+        addToCart(customId, customTitle, currentKaosSatuan, 'Sablon Custom', qty);
+        toggleCart(true);
+      }
+
+      // Konsultasi Umum ke WA
+      function kirimKonsultasiWA(e) {
+        e.preventDefault();
+        const nama = document.getElementById('form-nama').value;
+        const unit = document.getElementById('form-unit').value;
+        const detail = document.getElementById('form-detail').value;
+
+        const text = `Halo Admin TEFA SMK, saya ingin konsultasi pesanan custom:\n• Nama: ${nama}\n• Unit Produksi: ${unit}\n• Detail Kebutuhan:\n${detail}`;
+        window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(text)}`, '_blank');
+      }
+
+      // Notifikasi Toast
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-message').textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 2500);
+      }
+
+      // Inisialisasi Halaman
+      renderProducts();
+      hitungKaos();
+      updateCartUI();
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
